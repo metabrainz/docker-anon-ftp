@@ -1,4 +1,4 @@
-FROM metabrainz/base-image
+FROM metabrainz/base-image:resolute-1.0.22-v0.1
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends vsftpd \

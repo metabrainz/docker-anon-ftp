@@ -15,10 +15,22 @@ FTPD_BANNER=${FTPD_BANNER:-"Welcome to an awesome public FTP Server"}
 BANNER_FILE=${BANNER_FILE:-""}
 HIDE_FILE=${HIDE_FILE:-""}
 DENY_FILE=${DENY_FILE:-""}
+LISTEN_PORT=${LISTEN_PORT:-21}
+# YES: one dual-stack socket (IPv6 and IPv4); NO: IPv4 only
+LISTEN_IPV6=${LISTEN_IPV6:-YES}
+
+if [ "$LISTEN_IPV6" = "YES" ]; then
+    LISTEN_OPTIONS="listen=NO
+listen_ipv6=YES"
+else
+    LISTEN_OPTIONS="listen=YES
+listen_ipv6=NO"
+fi
 
 
 [ -f /etc/vsftpd.conf ] || cat <<EOF > /etc/vsftpd.conf
-listen=YES
+${LISTEN_OPTIONS}
+listen_port=${LISTEN_PORT}
 anonymous_enable=YES
 dirmessage_enable=YES
 use_localtime=YES
