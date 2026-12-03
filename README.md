@@ -23,6 +23,11 @@ There are a series of available variables you can tune at your own discretion. T
 * `ANON_MAX_RATE` - Maximum bandwidth allowed per client in bytes/sec (default: `6250000`)
 * `FTPD_BANNER` - An ftpd banner displayed when a client connects (default: `Welcome to an awesome public FTP Server`)
 * `BANNER_FILE` - File containing ftpd banner (default: ``)
+* `PASV_ADDRESS` - Address sent in replies to `PASV` (IPv4 clients), e.g. the public address with `--net=host` (default: ``)
+* `HIDE_FILE`, `DENY_FILE` - vsftpd `hide_file` and `deny_file` patterns, e.g. `{*private*}` (default: ``)
+* `LISTEN_IPV6` - `YES`: listen on IPv6 and IPv4 (one dual-stack socket), `NO`: IPv4 only (default: `YES`). IPv6
+  clients use `EPSV`, which only sends a port, so `PASV_ADDRESS` is not needed for them
+* `LISTEN_PORT` - Control connection port (default: `21`)
 
 #### Notes
 
